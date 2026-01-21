@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historia de la Inteligencia Artificial</title>
+
+    <!-- ==============================
+         CSS INTEGRADO (ESTILOS)
+         ==============================
+         Todo el diseño visual se controla desde aquí
+    -->
+    <style>
+        /* Reinicio básico para evitar errores de estilo */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Fondo general de la página */
+        body {
+            background: linear-gradient(120deg, #141e30, #243b55);
+            color: #ffffff;
+            padding: 40px 0;
+        }
+
+        /* Título principal */
+        h1 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+        }
+
+        /* Contenedor principal de la línea de tiempo */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* Línea vertical central */
+        .timeline::after {
+            content: "";
+            position: absolute;
+            width: 4px;
+            background-color: #00e5ff;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Cada evento */
+        .event {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+        }
+
+        /* Eventos del lado izquierdo */
+        .left {
+            left: 0;
+        }
+
+        /* Eventos del lado derecho */
+        .right {
+            left: 50%;
+        }
+
+        /* Punto que conecta el evento con la línea */
+        .event::before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: #00e5ff;
+            border-radius: 50%;
+            top: 30px;
+            right: -8px;
+            z-index: 1;
+        }
+
+        /* Ajuste del punto para los eventos derechos */
+        .right::before {
+            left: -8px;
+        }
+
+        /* Tarjeta del evento */
+        .card {
+            background-color: #1f2a40;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        /* Animación al pasar el mouse */
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+        }
+
+        /* Año del evento */
+        .year {
+            color: #00e5ff;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        /* Título del evento */
+        .title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Texto descriptivo */
+        .description {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #dddddd;
+        }
+
+        /* Diseño adaptable para celulares */
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 20px;
+            }
+
+            .event {
+                width: 100%;
+                padding-left: 60px;
+                padding-right: 20px;
+            }
+
+            .right {
+                left: 0;
+            }
+
+            .event::before {
+                left: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Título principal -->
+    <h1>Historia de la Inteligencia Artificial</h1>
+
+    <!-- Línea de tiempo -->
+    <div class="timeline">
+
+        <!-- 1. Test de Turing -->
+        <div class="event left">
+            <div class="card">
+                <div class="year">1950</div>
+                <div class="title">Test de Turing</div>
+                <div class="description">
+                    Alan Turing publica el artículo “Computing Machinery and Intelligence”,
+                    donde se pregunta si las máquinas pueden pensar.
+                    Propone el Test de Turing, que evalúa si una máquina puede mantener
+                    una conversación indistinguible de la de un humano.
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Conferencia de Dartmouth -->
+        <div class="event right">
+            <div class="card">
+                <div class="year">1956</div>
+                <div class="title">Conferencia de Dartmouth</div>
+                <div class="description">
+                    John McCarthy, Marvin Minsky y otros científicos acuñan el término
+                    “Inteligencia Artificial”.
+                    Aquí nace la IA como un campo formal de investigación científica.
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. IA simbólica -->
+        <div class="event left">
+            <div class="card">
+                <div class="year">1960–1970</div>
+                <div class="title">IA simbólica</div>
+                <div class="description">
+                    Se desarrollan programas como ELIZA y SHRDLU, basados en reglas
+                    y símbolos.
+                    Demuestran que las máquinas pueden simular lenguaje y razonamiento
+                    en entornos controlados.
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Sistemas expertos -->
+        <div class="event right">
+            <div class="card">
+                <div class="year">1980</div>
+                <div class="title">Sistemas expertos</div>
+                <div class="description">
+                    Programas diseñados para imitar decisiones de expertos humanos
+                    en áreas como medicina e ingeniería.
+                    Un ejemplo es XCON, usado en la industria.
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Deep Blue -->
+        <div class="event left">
+            <div class="card">
+                <div class="year">1997</div>
+                <div class="title">Deep Blue vs Kasparov</div>
+                <div class="description">
+                    La computadora Deep Blue de IBM derrota al campeón mundial de ajedrez
+                    Garry Kasparov.
+                    Fue la primera vez que una máquina venció a un humano en este juego.
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Deep Learning -->
+        <div class="event right">
+            <div class="card">
+                <div class="year">2012</div>
+                <div class="title">Revolución del Deep Learning</div>
+                <div class="description">
+                    AlexNet gana el concurso ImageNet y marca el renacimiento del
+                    aprendizaje profundo gracias a grandes datos, GPUs
+                    y mejores algoritmos.
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. AlphaGo -->
+        <div class="event left">
+            <div class="card">
+                <div class="year">2016</div>
+                <div class="title">AlphaGo vence a Lee Sedol</div>
+                <div class="description">
+                    AlphaGo derrota al campeón mundial de Go.
+                    Este logro demuestra que la IA puede aprender estrategias
+                    complejas y creativas.
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. IA generativa -->
+        <div class="event right">
+            <div class="card">
+                <div class="year">2020–Actualidad</div>
+                <div class="title">IA generativa</div>
+                <div class="description">
+                    Surgen modelos como GPT, DALL·E y Stable Diffusion,
+                    capaces de generar texto, imágenes, código y mantener
+                    conversaciones complejas, transformando la sociedad.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
